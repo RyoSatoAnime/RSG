@@ -2,531 +2,746 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>RYO SATO GAMES</title>
-<link rel="icon" href="/RSG/favicon/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" href="/RSG/favicon/favicon.svg" type="image/svg+xml" />
-<link rel="shortcut icon" href="/RSG/favicon/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/RSG/favicon/apple-touch-icon.png" />
-<link rel="manifest" href="/RSG/favicon/site.webmanifest" />
+<meta name="description" content="Arcade-style browser games by Ryo Sato. Play instantly on PC or mobile." />
+<link rel="icon" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
+<link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="assets/favicon/site.webmanifest" />
 <style>
   :root {
     color-scheme: dark;
+    --bg: #0a0a0b;
+    --panel: #141416;
+    --line: #2a2a2e;
+    --text: #f2f2f2;
+    --dim: #9a9aa2;
+    --maxw: 1120px;
+    --radius: 14px;
   }
 
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
-  html,
-  body {
+  html, body {
     margin: 0;
-    background: #111;
-    color: #fff;
+    background: var(--bg);
+    color: var(--text);
   }
 
   body {
-    font-family: -apple-system, Arial, "Arial Black", Helvetica, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-
-    /* 固定リボン + リスト1段相当 */
-    padding-bottom: calc(
-      56px + clamp(72px, 10vmin, 120px) + env(safe-area-inset-bottom, 0px)
-    );
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
+  a { color: inherit; text-decoration: none; }
 
-
-  /* Header */
+  /* ---------- Header ---------- */
 
   .header {
-    background: #000;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-
-  .brand-row {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 22px 20px 18px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 16px;
-    padding: 22px 24px 18px;
-    border-bottom: 2px solid #fff;
-  }
-
-  .brand {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0;
-    line-height: 0;
   }
 
   .brand-logo {
     display: block;
-    height: clamp(30px, 4.6vw, 48px);
+    height: clamp(28px, 4vw, 40px);
     width: auto;
-    max-width: min(100%, calc(100vw - 48px));
-    object-fit: contain;
   }
 
-  .brand-fallback {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-
-    font-family: -apple-system, "Arial Black", Arial, Helvetica, sans-serif;
-    font-size: clamp(30px, 4.6vw, 48px);
-    font-weight: 1000;
-    letter-spacing: 0.5px;
-    line-height: 1;
+  .social {
+    display: flex;
+    gap: 8px;
   }
 
-  .brand-fallback .r {
-    color: #cc0000;
+  .social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #1b1b1e;
+    border: 1px solid var(--line);
+    transition: background .15s ease, border-color .15s ease;
   }
 
-  .brand-fallback .g {
-    color: #006600;
-  }
-
-
-  /* Main */
+  .social a:hover { background: #26262a; border-color: #44444a; }
+  .social svg, .social img { width: 18px; height: 18px; display: block; }
 
   .main {
-    padding: clamp(24px, 5vmin, 48px) 24px 0;
-    min-height: calc(100dvh - 120px);
-  }
-
-  .rows {
-    width: 100%;
-    max-width: 800px;
+    max-width: var(--maxw);
     margin: 0 auto;
-    display: grid;
+    padding: 0 20px 48px;
   }
 
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(90px, 20vw, 175px);
-    align-items: center;
-    column-gap: clamp(8px, 2vw, 24px);
-    width: 100%;
-  }
+  /* ---------- Shared: media (screen) ---------- */
 
-  /* 通常ゲーム同士 */
-  .row + .row {
-    margin-top: 28px;
-  }
-
-  .title {
-    justify-self: start;
-    min-width: 0;
-    text-align: left;
-
-    font-family: -apple-system, Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    font-size: clamp(20px, 4.6vw, 40px);
-    letter-spacing: 1px;
-    white-space: nowrap;
-  }
-
-  .title--nightbloom {
-    font-family: Georgia, "Times New Roman", serif;
-  }
-
-  .title--nightbloom .night { color: #ff4fd8; }
-  .title--nightbloom .bloom { color: #12ffd4; }
-  .title--nightbloom .pinball { color: #ffd23f; }
-
-  .title .t-custom {
-    color: var(--accent, inherit);
-    font-style: var(--title-style, normal);
-  }
-
-  .title--wrap {
-    white-space: normal;
-  }
-
-  /* Play button */
-
-  .play-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    justify-self: end;
-    width: 100%;
-    min-width: 0;
-    height: 60px;
-    padding: 0 12px;
-
-    background: var(--btn-bg, #222);
-    color: var(--btn-fg, #fff);
-    border: 1px solid var(--btn-border, transparent);
-
-    font-family: -apple-system, Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    font-size: clamp(22px, 2.6vw, 30px);
-    text-align: center;
-
-    outline: none;
-    cursor: pointer;
-    user-select: none;
-    touch-action: manipulation;
-
-    transition: transform .05s ease, opacity .15s ease;
-  }
-
-  .play-btn:hover {
-    opacity: .9;
-    transform: translateY(-1px);
-  }
-
-  .play-btn:active {
-    transform: translateY(0);
-  }
-
-  .play-btn:focus-visible {
-    outline: 3px solid #17cbe3;
-    outline-offset: 2px;
-  }
-
-
-  /* Variant games */
-
-  .row--variant {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  /* 親ゲーム → 派生ゲーム */
-  .row + .row--variant {
-    margin-top: 10px;
-  }
-
-  /* 派生ゲーム → 派生ゲーム */
-  .row--variant + .row--variant {
-    margin-top: 6px;
-  }
-
-  /* 派生ゲーム → 次の通常ゲーム */
-  .row--variant + .row:not(.row--variant) {
-    margin-top: 28px;
-  }
-
-  .variant-link {
-    justify-self: start;
-
-    font-family: -apple-system, Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    font-size: clamp(13px, 2.8vw, 20px);
-    letter-spacing: .6px;
-    line-height: 1.2;
-
-    transition: opacity .15s ease;
-  }
-
-  .variant-link::before {
-    content: "- ";
-  }
-
-  .variant-link:hover {
-    opacity: .75;
-  }
-
-  .variant-link:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
-
-
-  /* Title decoration */
-
-  .t-red {
-    color: #f10;
-  }
-
-  .rcp-red {
-    color: #b12;
-  }
-
-  .t-ita {
-    font-style: italic;
-  }
-
-  .t-stroke {
-    --sw: 1.2px;
-    --stroke: #fff;
-    --fill: #000;
-
-    color: var(--fill);
-    paint-order: stroke fill;
-
-    -webkit-text-stroke: var(--sw) var(--stroke);
-    text-stroke: var(--sw) var(--stroke);
-
-    text-shadow:
-      0 0 0 var(--stroke),
-      1px 0 0 var(--stroke),
-      -1px 0 0 var(--stroke),
-      0 1px 0 var(--stroke),
-      0 -1px 0 var(--stroke),
-      1px 1px 0 var(--stroke),
-      -1px 1px 0 var(--stroke),
-      1px -1px 0 var(--stroke),
-      -1px -1px 0 var(--stroke);
-  }
-
-  .t1 {
-    --stroke: #f10;
-    --fill: #000;
-    font-style: italic;
-  }
-
-  .t2 {
-    --stroke: #fff;
-    --fill: #000;
-    font-style: normal;
-  }
-
-  .MB-ita {
-    font-style: italic;
-  }
-
-
-  /* Footer ribbon */
-
-  .ribbon {
-    position: fixed;
-    inset-inline: 0;
-    bottom: 0;
-    height: 56px;
-    background: #cfcfcf;
-    padding: 5px 24px;
-  }
-
-  .ribbon-inner {
-    width: 100%;
-    max-width: 800px;
-    height: 100%;
-    margin: 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  .yt-link {
-    width: 46px;
-    height: 46px;
-    border-radius: 10px;
-    background: #f00;
-
-    display: grid;
-    place-items: center;
-
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
-    border: 2px solid #f00;
-    margin-right: 10px;
-  }
-
-  .yt-link svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .yt-link:hover {
-    filter: brightness(1.1);
-  }
-
-  .x-link {
-    width: 46px;
-    height: 46px;
-    border-radius: 10px;
+  .media {
+    position: relative;
+    aspect-ratio: 4 / 3;
     background: #000;
-
-    display: grid;
-    place-items: center;
-
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
-    border: 2px solid #000;
+    overflow: hidden;
   }
 
-  .x-link img {
-    width: 24px;
-    height: 24px;
+  .media img,
+  .media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     display: block;
   }
 
-  .x-link:hover {
-    filter: brightness(1.1);
+  .media video { opacity: 0; transition: opacity .25s ease; }
+  .media.is-playing video { opacity: 1; }
+
+  /* CRT scanlines */
+  .media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, .035) 0 1px,
+      transparent 1px 3px
+    );
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, .65);
   }
 
+  .media--empty {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
 
-  /* Mobile */
+  .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
 
-  @media (max-width: 680px) {
-    .main {
-      padding-top: 22px;
+  /* ---------- Shared: tags / play / variants ---------- */
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #1d1d21;
+    border: 1px solid var(--line);
+    color: #c9c9d1;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .tag svg { width: 14px; height: 14px; flex: none; }
+
+  .desc {
+    margin: 0;
+    color: var(--dim);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: 1px solid var(--accent-border, var(--accent));
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+  }
+
+  .play svg { width: 14px; height: 14px; }
+
+  .play--soon {
+    background: transparent;
+    color: var(--dim);
+    border-color: var(--line);
+    font-size: 12px !important;
+    letter-spacing: 1px;
+  }
+
+  .variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .variant {
+    position: relative;
+    z-index: 2; /* カード全体リンクより上 */
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #111114;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+
+  .variant::before {
+    content: "+";
+    margin-right: 6px;
+    color: var(--dim);
+  }
+
+  .variant:hover { border-color: var(--glow); background: #18181c; }
+  .variant:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Featured (hero) ---------- */
+
+  .featured {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    margin-bottom: 28px;
+    box-shadow: 0 20px 60px -30px var(--glow);
+  }
+
+  .featured .body {
+    padding: 20px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .featured .kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-text, var(--accent));
+  }
+
+  .featured .title {
+    font-size: clamp(30px, 6vw, 48px);
+  }
+
+  @media (min-width: 820px) {
+    .featured {
+      grid-template-columns: 1.35fr 1fr;
     }
+    .featured .media { aspect-ratio: auto; min-height: 380px; }
+    .featured .body { padding: 32px; justify-content: center; }
+  }
 
-    .row {
-      /*
-       * まず gap と Play 幅を縮め、
-       * タイトル側の幅を優先する。
-       */
-      grid-template-columns: minmax(0, 1fr) clamp(82px, 24vw, 104px);
-      column-gap: 8px;
-    }
+  /* ---------- Grid ---------- */
 
-    .title {
-      font-size: clamp(20px, 6.2vw, 28px);
-      letter-spacing: .5px;
-    }
+  .section-label {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--dim);
+  }
 
-    .play-btn {
-      height: 52px;
-      padding: 0 8px;
-      font-size: clamp(20px, 5.8vw, 24px);
-    }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
 
-    .row + .row {
-      margin-top: 24px;
-    }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
 
-    .row + .row--variant {
-      margin-top: 8px;
-    }
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--glow);
+    box-shadow: 0 14px 40px -18px var(--glow);
+  }
 
-    .row--variant + .row--variant {
-      margin-top: 4px;
-    }
+  .card .body {
+    flex: 1;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-    .row--variant + .row:not(.row--variant) {
-      margin-top: 24px;
-    }
+  .card .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-    .variant-link {
-      font-size: 13px;
-      line-height: 1.15;
-    }
+  .card .title { font-size: 24px; }
+  .card .play { height: 38px; padding: 0 14px; font-size: 15px; }
+  .card .foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+
+  /* カード全体をリンクにする（タイトルのリンクを広げる） */
+  .stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .stretch:focus-visible { outline: none; }
+  .card:has(.stretch:focus-visible),
+  .featured:has(.stretch:focus-visible) {
+    outline: 3px solid var(--glow);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Title typography（既存のスタイルを継承） ---------- */
+
+  .title {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .title--nightbloom { font-family: Georgia, "Times New Roman", serif; }
+  .title--nightbloom .night { color: #ff4fd8; }
+  .title--nightbloom .bloom { color: #12ffd4; }
+  .title--nightbloom .pinball { color: #ffd23f; }
+
+  .t-red { color: #f10; }
+  .rcp-red { color: #b12; }
+  .t-ita { font-style: italic; }
+
+  .t-stroke {
+    --sw: 1.2px;
+    --stroke: #fff;
+    --fill: var(--panel);
+    color: var(--fill);
+    paint-order: stroke fill;
+    -webkit-text-stroke: var(--sw) var(--stroke);
+    text-shadow:
+      1px 0 0 var(--stroke), -1px 0 0 var(--stroke),
+      0 1px 0 var(--stroke), 0 -1px 0 var(--stroke);
+  }
+
+  .variant .t-stroke { --fill: #111114; --sw: .8px; }
+  .t1 { --stroke: #f10; font-style: italic; }
+  .t2 { --stroke: #fff; }
+  .MB-ita { font-style: italic; }
+
+  /* ---------- Footer ---------- */
+
+  .footer {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 24px 20px 32px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .header { padding: 16px 16px 14px; }
+    .main { padding: 0 14px 40px; }
+    .grid { gap: 14px; }
+    .card .title { font-size: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .media video { transition: none; }
+    .card:hover, .card:focus-within { transform: none; }
   }
 </style>
-
 </head>
 <body>
 
 <header class="header">
-  <div class="brand-row">
-    <div class="brand">
-      <img
-        class="brand-logo"
-        src="/RSG/svg/RSGlogo.svg"
-        alt="RYO SATO GAMES"
-        width="964"
-        height="256"
-        decoding="async"
-      />
-      <span class="brand-fallback" aria-hidden="true">
-        <span class="r">R</span>YO SATO <span class="g">G</span>AMES
-      </span>
-    </div>
-  </div>
+  <h1 style="margin:0;line-height:0">
+    <img class="brand-logo" src="assets/svg/RSGlogo.svg" alt="RYO SATO GAMES" width="964" height="256" decoding="async" />
+  </h1>
+  <nav class="social" aria-label="Social">
+    <a href="https://www.youtube.com/channel/UCL4OlV-ENGAmArx9-Uhtb7A" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="#f00"/><polygon points="10,8.5 16,12 10,15.5" fill="#fff"/></svg>
+    </a>
+    <a href="https://x.com/RyoSatoAnime" aria-label="X">
+      <img src="assets/svg/X_logo.svg" alt="" aria-hidden="true" decoding="async" />
+    </a>
+  </nav>
 </header>
 
 <main class="main">
-  <div class="rows">
-
-<div class="row"
-     style="--btn-bg:#0ff; --btn-fg:#000; --btn-border:#0ff;">
-  <div class="title">Astrovader</div>
-  <a class="play-btn" href="./astrovader/index.html" role="button">Play</a>
-</div>
-
-<div class="row row--variant">
-  <a class="variant-link" href="./astrovader/fury.html">
-    Astrovader <span class="t-stroke t1">FURY MODE</span>
-  </a>
-</div>
-
-<div class="row row--variant">
-  <a class="variant-link" href="./astrovader/reflection.html">
-    Astrovader <span class="t-stroke t2">Reflection</span>
-  </a>
-</div>
-
-<div class="row"
-     style="--btn-bg:#f60; --btn-fg:#000; --btn-border:#f60;">
-  <div class="title title--wrap">Deep <wbr>Command</div>
-  <a class="play-btn" href="./dc/DeepCommand.html" role="button">Play</a>
-</div>
-
-<div class="row"
-     style="--btn-bg:#390; --btn-fg:#000; --btn-border:#390;">
-  <div class="title">JALOON</div>
-  <a class="play-btn" href="./jln/jaloon.html" role="button">Play</a>
-</div>
-
-<div class="row row--variant">
-  <a class="variant-link" href="./jln/jaloon_lmb.html">
-    JALOON <span class="t-red">IN LIMBO</span>
-  </a>
-</div>
-
-<div class="row"
-     style="--btn-bg:#000; --btn-fg:#fff; --btn-border:#fff;">
-  <div class="title title--wrap"><span class="t-ita">MIDNIGHT</span><wbr><span class="t-stroke MB-ita">BLACKTOP</span></div>
-  <a class="play-btn" href="./mb/midnightblacktop.html" role="button">Play</a>
-</div>
-
-<div class="row"
-     style="color:#fff; --btn-bg:#f0f; --btn-fg:#000; --btn-border:#f0f;">
-  <div class="title">AR<span class="t-stroke t2">SAM</span></div>
-  <a class="play-btn" href="./arsam/index.html" role="button">Play</a>
-</div>
-
-<div class="row"
-     style="color:#fff; --btn-bg:#b12; --btn-fg:#000; --btn-border:#b12;">
-  <div class="title"><span class="rcp-red">RC</span>Pinball</div>
-  <a class="play-btn" href="./rcp/index.html" role="button">Play</a>
-</div>
-
-<div class="row"
-     style="--btn-bg:#000; --btn-fg:#ff4fd8; --btn-border:#12ffd4;">
-  <div class="title title--nightbloom"><span class="night">Night</span> <span class="bloom">Bloom</span> <span class="pinball">Pinball</span></div>
-  <a class="play-btn" href="./nightbloom/index.html" role="button">Play</a>
-</div>
-    
-  </div>
+  <section id="featured" aria-label="Featured game"></section>
+  <h2 class="section-label">ALL GAMES</h2>
+  <section id="grid" class="grid" aria-label="All games"></section>
 </main>
 
-<div class="ribbon" role="contentinfo">
-  <div class="ribbon-inner">
-    <a class="yt-link" href="https://www.youtube.com/channel/UCL4OlV-ENGAmArx9-Uhtb7A" aria-label="YouTube channel">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <polygon points="6,4 21,12 6,21" fill="#fff"/>
-      </svg>
-    </a>
+<footer class="footer">
+  <span>© Ryo Sato</span>
+  <span>Free arcade games for your browser.</span>
+</footer>
 
-    <a class="x-link" href="https://x.com/RyoSatoAnime" aria-label="X profile">
-      <img src="/RSG/svg/X_logo.svg" width="26" height="26" alt="" aria-hidden="true" decoding="async" />
-    </a>
-  </div>
-</div>
+<script>
+/* =====================================================================
+   ゲーム一覧 — 新作はここに1件足すだけ。上から順に表示されます。
+   ---------------------------------------------------------------------
+   id        : 識別子（サムネのファイル名にも使用）
+   title     : タイトル（HTML可。装飾クラスは上のCSS参照）
+   desc      : 一行説明
+   href      : ゲームへのパス（RSGフォルダからの相対）。null なら COMING SOON
+   accent    : テーマ色（Playボタン・枠のハイライト）
+   accentFg  : Playボタンの文字色
+   accentBorder : Playボタンの枠色（任意）
+   thumb     : 静止画（assets/thumbs/〜）
+   video     : 3〜5秒の無音ループ（assets/video/〜.mp4、任意）
+   input     : 対応操作 "kb"(キーボード) / "touch"(タッチ) / "pad"(ゲームパッド)
+   badge     : "NEW" など（任意。一覧のカードにだけ表示、推し枠には出さない）
+   featured  : true の1本を一番上に大きく表示（一覧からは外れる）
+   kicker    : 推し枠の見出し（NEW RELEASE / UPDATED / PICK など。省略時 FEATURED）
+   featuredDesc : 推し枠用の長い説明（省略時は desc）
+   variants  : 派生版 [{label(HTML可), href}]
+   ===================================================================== */
+const GAMES = [
+  {
+    id: "kite",
+    title: "A Kite Game",
+    desc: "Fly until the dog comes to take you home.",
+    featuredDesc: "Catch drifting stars. Loop the birds — or your rival's kite. Fly until the dog comes to take you home.",
+    href: "kite/index.html",
+    accent: "#ffd447", accentFg: "#000",
+    thumb: "assets/thumbs/kite.webp",
+    video: "assets/video/kite.mp4",
+    input: ["kb", "touch", "pad"],
+    badge: "NEW",
+    featured: true,
+    kicker: "NEW RELEASE",
+  },
+  {
+    id: "nightbloom",
+    title: '<span class="night">Night</span> <span class="bloom">Bloom</span> <span class="pinball">Pinball</span>',
+    titleClass: "title--nightbloom",
+    desc: "Smash falling stardust and make the night bloom.",
+    href: "nightbloom/index.html",
+    accent: "#ff4fd8", accentFg: "#000", accentText: "#12ffd4",
+    thumb: "assets/thumbs/nightbloom.webp",
+    video: "assets/video/nightbloom.mp4",
+    input: ["kb", "touch", "pad"],
+    badge: "NEW",
+  },
+  {
+    id: "astrovader",
+    title: "Astrovader",
+    desc: "Shoot. Reflect. Chain them all.",
+    href: "astrovader/index.html",
+    accent: "#0ff", accentFg: "#000",
+    thumb: "assets/thumbs/astrovader.webp",
+    video: "assets/video/astrovader.mp4",
+    input: ["kb", "touch", "pad"],
+    variants: [
+      { label: 'Astrovader <span class="t-stroke t1">FURY MODE</span>', href: "astrovader/fury.html" },
+      { label: 'Astrovader <span class="t-stroke t2">Reflection</span>', href: "astrovader/reflection.html" },
+    ],
+  },
+  {
+    id: "dc",
+    title: "Deep Command",
+    desc: "Sink one sub. Let the blast take the rest.",
+    href: "dc/DeepCommand.html",
+    accent: "#f60", accentFg: "#000",
+    thumb: "assets/thumbs/dc.webp",
+    video: "assets/video/dc.mp4",
+    input: ["kb", "touch", "pad"],
+  },
+  {
+    id: "jaloon",
+    title: "JALOON",
+    desc: "Flap, fly, fire. Every fall drags another one down.",
+    href: "jln/jaloon.html",
+    accent: "#390", accentFg: "#000",
+    thumb: "assets/thumbs/jaloon.webp",
+    video: "assets/video/jaloon.mp4",
+    input: ["kb", "touch", "pad"],
+    variants: [
+      { label: 'JALOON <span class="t-red">IN LIMBO</span>', href: "jln/jaloon_lmb.html" },
+    ],
+  },
+  {
+    id: "mb",
+    title: '<span class="t-ita">MIDNIGHT</span><wbr><span class="t-stroke MB-ita">BLACKTOP</span>',
+    desc: "Four shades. One road. Just you and the clock.",
+    href: "mb/midnightblacktop.html",
+    accent: "#000", accentFg: "#fff", accentBorder: "#fff", accentGlow: "#fff",
+    thumb: "assets/thumbs/mb.webp",
+    video: "assets/video/mb.mp4",
+    input: ["kb", "touch", "pad"],
+  },
+  {
+    id: "arsam",
+    title: 'AR<span class="t-stroke t2">SAM</span>',
+    desc: "Wait for the cooldown. Aim. Take out the crowd.",
+    href: "arsam/index.html",
+    accent: "#f0f", accentFg: "#000",
+    thumb: "assets/thumbs/arsam.webp",
+    video: "assets/video/arsam.mp4",
+    input: ["kb", "touch", "pad"],
+  },
+  {
+    id: "rcp",
+    title: '<span class="rcp-red">RC</span>Pinball',
+    desc: "Pinball, pure and simple. Pick a table and flip.",
+    href: "rcp/index.html",
+    accent: "#b12", accentFg: "#000",
+    thumb: "assets/thumbs/rcp.webp",
+    video: "assets/video/rcp.mp4",
+    input: ["kb", "touch"],
+  },
+];
+
+/* 動画の再生方式：false = PCはマウスを乗せたカード／スマホは中央の1枚、true = 見えているカードを全部再生 */
+const PLAY_ALL = false;
+
+/* ローカル確認時（GitHub Pages以外）は公開中のゲームへリンクする */
+const GAME_BASE = location.hostname.endsWith("github.io") ? "./" : "https://ryosatoanime.github.io/RSG/";
+
+/* ---------------------------------------------------------------- */
+
+const ICONS = {
+  kb:    { label: "Keyboard", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>' },
+  touch: { label: "Touch",    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>' },
+  pad:   { label: "Gamepad",  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2L15 13H9l-1.8 2A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>' },
+};
+
+const PLAY_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" fill="currentColor"/></svg>';
+
+const url = (p) => GAME_BASE + p;
+
+function styleVars(g) {
+  return [
+    `--accent:${g.accent}`,
+    `--accent-fg:${g.accentFg || "#000"}`,
+    `--glow:${g.accentGlow || g.accent}`,
+    g.accentBorder ? `--accent-border:${g.accentBorder}` : "",
+    g.accentText ? `--accent-text:${g.accentText}` : "",
+  ].filter(Boolean).join(";");
+}
+
+function mediaHTML(g, showBadge = true) {
+  const badge = showBadge && g.badge ? `<span class="badge">${g.badge}</span>` : "";
+  if (!g.thumb && !g.video) {
+    return `<div class="media media--empty">${badge}COMING SOON</div>`;
+  }
+  const img = g.thumb ? `<img src="${g.thumb}" alt="" loading="lazy" decoding="async">` : "";
+  const vid = g.video
+    ? `<video muted loop playsinline preload="none" ${g.thumb ? `poster="${g.thumb}"` : ""} src="${g.video}"></video>`
+    : "";
+  return `<div class="media"${g.video ? " data-video" : ""}>${badge}${img}${vid}</div>`;
+}
+
+function tagsHTML(g) {
+  return `<ul class="tags" aria-label="Controls">${(g.input || [])
+    .map((k) => ICONS[k] ? `<li class="tag">${ICONS[k].svg}${ICONS[k].label}</li>` : "")
+    .join("")}</ul>`;
+}
+
+function variantsHTML(g) {
+  if (!g.variants || !g.variants.length) return "";
+  return `<div class="variants">${g.variants
+    .map((v) => `<a class="variant" href="${url(v.href)}">${v.label}</a>`)
+    .join("")}</div>`;
+}
+
+function titleHTML(g, tag) {
+  const inner = g.href ? `<a class="stretch" href="${url(g.href)}">${g.title}</a>` : g.title;
+  return `<${tag} class="title ${g.titleClass || ""}">${inner}</${tag}>`;
+}
+
+function playHTML(g) {
+  return g.href
+    ? `<span class="play" aria-hidden="true">${PLAY_ICON}PLAY</span>`
+    : `<span class="play play--soon">COMING SOON</span>`;
+}
+
+function featuredHTML(g) {
+  return `
+  <article class="featured" style="${styleVars(g)}">
+    ${mediaHTML(g, false)}
+    <div class="body">
+      <div class="kicker">${g.kicker || "FEATURED"}</div>
+      ${titleHTML(g, "h2")}
+      <p class="desc">${g.featuredDesc || g.desc || ""}</p>
+      ${tagsHTML(g)}
+      ${variantsHTML(g)}
+      <div>${playHTML(g)}</div>
+    </div>
+  </article>`;
+}
+
+function cardHTML(g) {
+  return `
+  <article class="card" style="${styleVars(g)}">
+    ${mediaHTML(g)}
+    <div class="body">
+      <div class="row">
+        ${titleHTML(g, "h3")}
+        ${playHTML(g)}
+      </div>
+      <p class="desc">${g.desc || ""}</p>
+      <div class="foot">
+        ${variantsHTML(g)}
+        ${tagsHTML(g)}
+      </div>
+    </div>
+  </article>`;
+}
+
+const featured = GAMES.find((g) => g.featured);
+document.getElementById("featured").innerHTML = featured ? featuredHTML(featured) : "";
+/* 上に大きく出した1本は一覧からは外す */
+document.getElementById("grid").innerHTML = GAMES.filter((g) => g !== featured).map(cardHTML).join("");
+
+/* ---------- アトラクト映像 ----------
+   PLAY_ALL = false : PC はマウスを乗せたカードだけ最初から再生、
+                      スマホは画面中央に一番近い1枚だけ再生。推し枠は自動再生。
+   PLAY_ALL = true  : 画面に見えているカードを全部再生（旧方式）
+   ※ 動きを減らす設定・データセーバーの端末では、どちらでも静止画のまま */
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const boxes = [...document.querySelectorAll(".media[data-video]")];
+  if (!boxes.length || reduce || saveData) return;
+
+  const vid = (box) => box.querySelector("video");
+
+  boxes.forEach((box) => {
+    vid(box).addEventListener("playing", () => box.classList.add("is-playing"));
+  });
+
+  const play = (box, restart) => {
+    const v = vid(box);
+    if (restart) { try { v.currentTime = 0; } catch (e) {} }
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  const stop = (box, reset) => {
+    const v = vid(box);
+    v.pause();
+    box.classList.remove("is-playing");
+    if (reset) { try { v.currentTime = 0; } catch (e) {} }
+  };
+
+  // 見えている間だけ再生する監視（PLAY_ALL と PC の推し枠で使用）
+  const whileVisible = (list) => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.intersectionRatio >= 0.6 ? play(e.target) : stop(e.target)));
+    }, { threshold: [0, 0.6] });
+    list.forEach((b) => io.observe(b));
+  };
+
+  /* --- 旧方式：全部再生 --- */
+  if (PLAY_ALL) {
+    whileVisible(boxes);
+    return;
+  }
+
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* --- PC：推し枠は自動、カードはマウスを乗せたら最初から --- */
+  if (canHover) {
+    const featuredBox = document.querySelector(".featured .media[data-video]");
+    if (featuredBox) whileVisible([featuredBox]);
+
+    document.querySelectorAll(".card").forEach((card) => {
+      const box = card.querySelector(".media[data-video]");
+      if (!box) return;
+      card.addEventListener("pointerenter", () => play(box, true));
+      card.addEventListener("pointerleave", () => stop(box, true));
+      // キーボード操作（Tab）でカードに来たときも再生
+      card.addEventListener("focusin", () => play(box, true));
+      card.addEventListener("focusout", (e) => {
+        if (!card.contains(e.relatedTarget)) stop(box, true);
+      });
+    });
+    return;
+  }
+
+  /* --- スマホ：スクロールが止まったら、画面中央に一番近い1枚だけ再生 --- */
+  let current = null;
+  let timer = 0;
+
+  const pick = () => {
+    const mid = innerHeight / 2;
+    let best = null;
+    let bestD = Infinity;
+    for (const box of boxes) {
+      const r = box.getBoundingClientRect();
+      const visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      if (visible < r.height * 0.5) continue; // 半分以上見えているものだけ
+      const d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (d < bestD) { bestD = d; best = box; }
+    }
+    if (best === current) return;
+    if (current) stop(current, true);
+    current = best;
+    if (current) play(current, true);
+  };
+
+  const schedule = () => {
+    clearTimeout(timer);
+    timer = setTimeout(pick, 150); // スクロール中に次々切り替わらないよう少し待つ
+  };
+
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  pick();
+})();
+</script>
 
 </body>
 </html>
